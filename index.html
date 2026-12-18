@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142c55">
+<title>Dividendos FCC — Cálculos | Professor Moreira</title>
+<style>
+:root{--navy:#142c55;--blue:#1b4d8f;--red:#a01f39;--gold:#f0c267;--green:#116340;--body:18px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#e7edf5;color:#183151}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,select:focus-visible{outline:3px solid #f1b641;outline-offset:2px}
+.app{height:100vh;height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column;background:#edf2f8}
+header{flex:none;background:var(--navy);color:white;padding:10px 13px}
+.brand{display:flex;gap:10px;align-items:center}
+.pm{width:40px;height:40px;border:1px solid #edc97a;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-1px;color:#f3d18b;flex:none}
+.brandtext{flex:1;line-height:1.2;font-size:12px;color:#d6e2fa}
+.brandtext strong{display:block;font-size:17px;font-weight:850;color:white}
+header select{max-width:111px;border:1px solid #9db0d2;background:#234371;color:white;border-radius:8px;padding:8px 6px;font-weight:750;font-size:13px;min-height:40px}
+.progress{height:4px;margin-top:10px;border-radius:5px;background:#ffffff26;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:3.846%}
+.track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.track::-webkit-scrollbar{display:none}
+.slide{width:100%;min-width:100%;flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;padding:10px 10px 16px;scrollbar-width:thin;overscroll-behavior-y:contain}
+.paper{background:white;min-height:100%;border:1px solid #d7e1ef;border-radius:15px;padding:clamp(13px,4vw,26px);box-shadow:0 3px 14px #17365a0b}
+.question{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.question h1{margin:0;font-size:clamp(25px,6.5vw,35px);color:var(--navy);font-weight:900;letter-spacing:-.7px}
+.question .theme{font-size:11px;color:#9c2840;font-weight:850;text-transform:uppercase;text-align:right}
+.bank{font-size:12px;color:#5b6d83;line-height:1.4;padding-bottom:9px;margin-bottom:10px;border-bottom:2px solid #e0e8f2}
+.section{margin:10px 0 0}
+.section h2{font-size:15px;color:var(--red);margin:0 0 6px;font-weight:850}
+.reserve{border-radius:9px;background:#eef4fc;padding:8px 10px;border-left:4px solid #25599a}
+.reserve .equation{font-size:var(--body);font-weight:750;line-height:1.45;color:#153d73;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reserve .effective{font-weight:900;color:#153d73;font-size:calc(var(--body) + 1px);padding-top:5px;margin-top:5px;border-top:1px solid #c9d9ef}
+.reserve small{display:block;font-size:12px;line-height:1.35;color:#566b85;margin-top:4px}
+.mathlist{border:1px solid #dbe4f0;border-radius:9px;overflow:hidden}
+.mathrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;background:white;border-bottom:1px solid #e3eaf3;line-height:1.25;font-size:calc(var(--body) - 1px)}
+.mathrow:nth-child(odd){background:#f7f9fd}
+.mathrow:last-child{border-bottom:0}
+.mathrow .label{font-weight:600;overflow-wrap:anywhere}
+.mathrow .value{font-weight:850;font-size:var(--body);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mathrow.minus .value{color:#a42239}.mathrow.plus .value{color:#126e46}
+.mathrow.total{background:#dceaff;color:#143e76}
+.mathrow.total .label{font-weight:850}
+.result{background:#e9f7ef;border:1px solid #bce6cd;border-left:5px solid #1e8b5c;border-radius:9px;padding:9px 11px;margin-top:9px;color:var(--green)}
+.result .rlabel{font-size:13px;font-weight:800;line-height:1.35}
+.result .formula{font-size:calc(var(--body) + 1px);font-weight:800;line-height:1.4;margin-top:3px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.result .amount{font-size:clamp(26px,7.5vw,38px);font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.8px;line-height:1.12;margin-top:3px;overflow-wrap:anywhere}
+.note{border-left:4px solid #be3745;background:#fff2f1;color:#872839;border-radius:0 8px 8px 0;padding:8px 10px;margin:10px 0 0;font-size:calc(var(--body) - 3px);font-weight:650;line-height:1.4}
+.extra .mathrow{font-size:calc(var(--body) - 3px);padding:6px 9px}
+.extra .mathrow .value{font-size:calc(var(--body) - 1px)}
+.extra .result{background:#eaf1ff;border-color:#a8c0e5;border-left-color:#285ba2;color:#194982}
+.extra .result .amount{font-size:clamp(23px,6vw,32px)}
+.theorytitle{font-size:clamp(24px,6vw,34px);font-weight:850;color:var(--red);line-height:1.18;margin:14px 0}
+.theorytext{font-size:var(--body);line-height:1.5;margin:10px 0;padding:12px;background:#edf4ff;border-radius:10px}
+.theorytext + .theorytext{border-top:1px solid #d0dff3}
+.theoryanswer{background:#e6f5eb;color:var(--green);font-size:calc(var(--body) + 2px);font-weight:850;padding:14px;border-radius:10px;border-left:5px solid #14854e}
+footer{flex:none;background:#fff;padding:7px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid #d7e1ef}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button{flex:1;background:var(--navy);color:#fff;font-weight:850;border-radius:9px;min-height:44px;padding:8px;white-space:nowrap}
+.nav .previous{background:#e9eff8;color:#1c3b6c}
+.count{font-weight:850;font-size:13px;color:#4f6786;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+.hint{font-size:11px;text-align:center;color:#667a93;margin:5px 0 0}
+@media(max-width:360px){.paper{padding:11px}.slide{padding:7px 7px 12px}.reserve{padding:6px 8px}.mathrow{padding:7px 7px;gap:5px}.brandtext strong{font-size:15px}.pm{width:35px;height:35px}.result{padding:8px}.result .amount{font-size:25px}}
+@media(min-width:620px){:root{--body:20px}.paper{padding:25px}.slide{padding:16px 20px}.section{margin-top:15px}.mathrow{padding:10px 12px}.reserve{padding:12px 14px}.result{padding:14px 16px}header{padding:13px 22px}footer{padding:9px 22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="pm">PM</div><div class="brandtext">Curso de Contabilidade<strong>Professor Moreira</strong></div><select aria-label="Ir para questão" id="jump"></select></div><div class="progress"><i id="progress"></i></div></header>
+<main id="track" class="track" aria-label="Carrossel de cálculos de dividendos"></main>
+<footer><div class="nav"><button class="previous" id="prev">‹ Anterior</button><span class="count" id="count" aria-live="polite">1 / 26</span><button id="next">Próxima ›</button></div><div class="hint">Deslize para os lados para mudar de questão</div></footer>
+</div>
+<script type="application/json" id="data">[{"n": 1, "bank": "FCC - Ana Leg (ALERR)/ALERR/Contador/2026", "ll": 7200000, "pct": 50, "reserve": {"calculated": 360000, "limit": 2400000, "previous": 2100000, "effective": 300000, "capital": 12000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -300000}], "base": 6900000, "result": 3450000, "note": "Na lógica do gabarito da FCC, a reversão da reserva de lucros a realizar entra na destinação do adicional, não na base do mínimo corrente. A pergunta menciona 2024, mas os fatos são de 2025.", "direct": false, "extra": {"label": "Dividendo adicional proposto", "rows": [{"label": "Lucro líquido", "value": 7200000}, {"label": "Reversão da reserva de lucros a realizar", "value": 150000}, {"label": "Reserva legal", "value": -300000}, {"label": "Reserva estatutária (10% × 6.900.000)", "value": -690000}, {"label": "Dividendo mínimo obrigatório", "value": -3450000}], "result": 2910000}, "rateLabel": "Estatuto omisso"}, {"n": 2, "bank": "FCC - AFFE (SEFAZ CE)/SEFAZ CE/Tecnologia da Informação/2026", "ll": 10080000, "pct": 10, "reserve": {"calculated": 504000, "limit": 3360000, "previous": 420000, "effective": 504000, "capital": 16800000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -504000}], "base": 9576000, "result": 957600, "note": "O estatuto manda deduzir apenas a reserva legal.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 3, "bank": "FCC - AJ TRT15/TRT 15/Administrativa/Contabilidade/2025", "ll": 4800000, "pct": 50, "reserve": {"calculated": 240000, "limit": 1600000, "previous": 1400000, "effective": 200000, "capital": 8000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -200000}], "base": 4600000, "result": 2300000, "note": "Não deduza a reserva estatutária.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 4, "bank": "FCC - Ag Trib (SEFAZ PI)/SEFAZ PI/Geral/2025", "ll": 28800000, "pct": 30, "reserve": {"calculated": 1440000, "limit": 9600000, "previous": 1200000, "effective": 1440000, "capital": 48000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -1440000}], "base": 27360000, "result": 8208000, "note": "O estatuto determina a dedução da reserva legal.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 5, "bank": "FCC - AFFE (SEFAZ PI)/SEFAZ PI/Geral/2025", "ll": 4800000, "pct": 50, "reserve": {"calculated": 240000, "limit": 1600000, "previous": 1400000, "effective": 200000, "capital": 8000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -200000}], "base": 4600000, "result": 2300000, "note": "Não houve realização da reserva de lucros a realizar.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 6, "bank": "FCC - Aud Gov (CGE PI)/CGE PI/Geral/2025", "ll": 4800000, "pct": 50, "reserve": {"calculated": 240000, "limit": 1600000, "previous": 1400000, "effective": 200000, "capital": 8000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -200000}], "base": 4600000, "result": 2300000, "note": "O saldo antigo da reserva de lucros a realizar não entra no cálculo.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 7, "bank": "FCC - AJ TRT15/TRT 15/Administrativa/Contabilidade/2023", "ll": 2400000, "pct": 50, "reserve": {"calculated": 120000, "limit": 800000, "previous": 700000, "effective": 100000, "capital": 4000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -100000}], "base": 2300000, "result": 1150000, "note": "Os saldos antigos das reservas não são ajustes do exercício.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 8, "bank": "FCC - AFTE (SEFAZ PE)/SEFAZ PE/2022", "ll": 7200000, "pct": 25, "reserve": {"calculated": 360000, "limit": 2400000, "previous": 2100000, "effective": 300000, "capital": 12000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -300000}, {"label": "Reversão da reserva para expansão", "value": 450000}], "base": 7350000, "result": 1837500, "note": "Nesta questão, o estatuto manda adicionar a reversão da reserva para expansão.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 9, "bank": "FCC - AJ TRT17/TRT 17/Administrativa/Contabilidade/2022", "ll": 750000, "pct": 30, "reserve": {"calculated": 37500, "limit": 500000, "previous": 350000, "effective": 37500, "capital": 2500000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -37500}, {"label": "Reserva estatutária (10% × 712.500)", "value": -71250}], "base": 641250, "result": 192375, "note": "O estatuto determina deduzir todas as reservas constituídas no exercício.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 10, "bank": "FCC - AJ TRT5/TRT 5/Administrativa/Contabilidade/2022", "ll": 264000, "pct": 35, "reserve": {"calculated": 13200, "limit": 80000, "previous": 70000, "effective": 10000, "capital": 400000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -10000}], "base": 254000, "result": 88900, "note": "A reserva legal fica limitada ao espaço disponível de R$ 10.000.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 11, "bank": "FCC - Aud Fisc (SEFAZ BA)/SEFAZ BA/Administração, Finanças e Controle Interno/2019", "ll": 9600000, "pct": 50, "reserve": {"calculated": 480000, "limit": 3200000, "previous": 2800000, "effective": 400000, "capital": 16000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -400000}], "base": 9200000, "result": 4600000, "note": "A reversão da reserva para expansão não integra a base do mínimo legal nesta questão.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 12, "bank": "FCC - Ana G (DPE AM)/DPE AM/Especializado de Defensoria/Ciências Contábeis/2018", "ll": 2400000, "pct": 30, "reserve": {"calculated": 120000, "limit": 2000000, "previous": 1900000, "effective": 100000, "capital": 10000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -100000}], "base": 2300000, "result": 690000, "note": "O estatuto manda deduzir a reserva legal. A reserva para expansão não reduz a base.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 13, "bank": "FCC - Ana (SABESP)/SABESP/Gestão/Contabilidade/2018", "ll": 150000, "pct": 30, "reserve": null, "adjustments": [], "base": 150000, "result": 45000, "note": "Nesta questão, o estatuto determina calcular o dividendo sobre o lucro líquido integral, sem deduzir reservas.", "direct": true, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 14, "bank": "FCC - Ana (SABESP)/SABESP/Gestão/Economia/2018", "theory": true, "title": "Teoria residual dos dividendos", "points": ["Primeiro: identificar os investimentos aceitáveis.", "Depois: reter os recursos próprios necessários para financiá-los.", "Distribuir o lucro que sobrar, respeitando as obrigações legais e estatutárias."], "answer": "B — Primeiro os investimentos; depois, os dividendos residuais."}, {"n": 15, "bank": "FCC - Ana Prev (SEGEP MA)/SEGEP MA/Financeira e Contábil/2018", "ll": 300000, "pct": 30, "reserve": {"calculated": 15000, "effective": 15000, "note": "Adota-se a margem suficiente conforme a resolução da banca."}, "adjustments": [{"label": "Reserva legal do exercício", "value": -15000}, {"label": "Reserva de incentivos fiscais", "value": -50000}], "base": 235000, "result": 70500, "note": "Os incentivos fiscais destinados à reserva reduzem a base, conforme o enunciado.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 16, "bank": "FCC - AFT I (Pref São Luís)/Pref São Luís/Abrangência Geral/2018", "ll": 300000, "pct": 40, "reserve": {"calculated": 15000, "limit": 160000, "previous": 150000, "effective": 10000, "capital": 800000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -10000}, {"label": "Reserva de incentivos fiscais", "value": -60000}], "base": 230000, "result": 92000, "note": "A reserva legal está limitada a R$ 10.000; os incentivos fiscais são deduzidos.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 17, "bank": "FCC - AJ TRT24/TRT 24/Administrativa/Contabilidade/2017", "ll": 1000000, "pct": 25, "reserve": null, "adjustments": [], "base": 1000000, "result": 250000, "note": "A base já foi fornecida no enunciado. O mínimo é reconhecido no passivo; o adicional proposto fica no PL até a deliberação.", "direct": true, "extra": {"label": "Dividendo adicional proposto", "rows": [{"label": "Total proposto", "value": 300000}, {"label": "Dividendo mínimo obrigatório", "value": -250000}], "result": 50000}, "rateLabel": "Percentual do estatuto", "givenBase": true}, {"n": 18, "bank": "FCC - Esp RT (ARTESP)/ARTESP/Ciências Contábeis/2017", "ll": 100000, "pct": 50, "reserve": {"calculated": 5000, "limit": 160000, "previous": 70000, "effective": 5000, "capital": 800000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -5000}, {"label": "Reversão da reserva para contingências", "value": 100000}], "base": 195000, "result": 97500, "note": "A reversão de contingências aumenta a base dos dividendos.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 19, "bank": "FCC - AJ TRF3/TRF 3/Apoio Especializado/Contadoria/2016", "ll": 4800000, "pct": 50, "reserve": {"calculated": 240000, "limit": 1600000, "previous": 1400000, "effective": 200000, "capital": 8000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -200000}, {"label": "Reversão da reserva para contingências", "value": 300000}], "base": 4900000, "result": 2450000, "note": "A reversão de contingências entra com sinal positivo.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 20, "bank": "FCC - AFRM (Pref Teresina)/Pref Teresina/2016", "ll": 90000, "pct": 25, "reserve": {"calculated": 4500, "effective": 4500, "note": "A banca presume margem para constituir a reserva legal integral."}, "adjustments": [{"label": "Reserva legal do exercício", "value": -4500}], "base": 85500, "result": 21375, "note": "Não deduza a reserva estatutária nem a reserva para expansão.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 21, "bank": "FCC - ALegis (ALMS)/ALMS/Contador/2016", "ll": 200000, "pct": 25, "reserve": {"calculated": 10000, "limit": 100000, "previous": 0, "effective": 10000, "capital": 500000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -10000}, {"label": "Reserva de incentivos fiscais", "value": -30000}], "base": 160000, "result": 40000, "note": "A reserva de incentivos fiscais é deduzida conforme o enunciado.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 22, "bank": "FCC - Ana GFC (CREMESP)/CREMESP/Contábil/2016", "ll": 100000, "pct": 50, "reserve": {"calculated": 5000, "effective": 5000, "note": "A banca considera margem suficiente para os R$ 5.000."}, "adjustments": [{"label": "Reserva legal do exercício", "value": -5000}, {"label": "Reserva para contingências (20% × 100.000)", "value": -20000}], "base": 75000, "result": 37500, "note": "Constituição de contingências: deduz. Reversão: soma.", "direct": false, "extra": null, "rateLabel": "Estatuto omisso"}, {"n": 23, "bank": "FCC - Aud CS (TMC-GO)/TCM GO/2015", "ll": 200000, "pct": 30, "reserve": {"calculated": 10000, "limit": 100000, "previous": 100000, "effective": 0, "capital": 500000}, "adjustments": [{"label": "Reserva legal do exercício", "value": 0}, {"label": "Reserva de incentivos fiscais", "value": -50000}], "base": 150000, "result": 45000, "note": "A reserva legal já atingiu 20% do capital social.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 24, "bank": "FCC - Ana (CNMP)/CNMP/Apoio Técnico Especializado/Contabilidade/2015", "ll": 1200000, "pct": 30, "reserve": {"calculated": 60000, "limit": 800000, "previous": 760000, "effective": 40000, "capital": 4000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -40000}], "base": 1160000, "result": 348000, "note": "A reserva para expansão não reduz a base legal do dividendo.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 25, "bank": "FCC - JATTE (SEFAZ PE)/SEFAZ PE/2015", "ll": 400000, "pct": 40, "reserve": {"calculated": 20000, "limit": 200000, "previous": 190000, "effective": 10000, "capital": 1000000}, "adjustments": [{"label": "Reserva legal do exercício", "value": -10000}], "base": 390000, "result": 156000, "note": "O saldo antigo da reserva de incentivos fiscais não é dedução do exercício.", "direct": false, "extra": null, "rateLabel": "Percentual do estatuto"}, {"n": 26, "bank": "FCC - Aud (TCM-RJ)/TCM RJ/2015", "theory": true, "title": "Distribuição de dividendos", "points": ["Acionistas que receberam dividendos de boa-fé não são obrigados a devolvê-los, ainda que a distribuição tenha sido indevida.", "Fundamento indicado na questão: art. 201, § 2º, da Lei das S.A."], "answer": "A — Acionista de boa-fé não é obrigado a restituir."}]</script>
+<script>
+"use strict";
+const items=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id),track=$('track');
+const num=n=>Math.abs(n).toLocaleString('pt-BR');
+const money=n=>'R$ '+num(n);
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function section(title){const s=el('section','section');s.append(el('h2','',title));return s}
+function mathRow(label,value,kind='',sign=''){const row=el('div','mathrow '+kind);row.append(el('div','label',label),el('div','value',sign+num(value)));return row}
+function mathList(rows,total,label){const list=el('div','mathlist');rows.forEach((r,i)=>{let v=r.value;list.append(mathRow(r.label,v,i===0?'':v<0?'minus':v>0?'plus':'',i===0?'':v<0?'− ':v>0?'+ ':'− '))});list.append(mathRow(label,total,'total','= '));return list}
+function result(label,formula,value){const r=el('div','result');r.append(el('div','rlabel',label));if(formula)r.append(el('div','formula',formula));r.append(el('div','amount',money(value)));return r}
+function reserveBlock(item){const r=item.reserve,s=section('1. Reserva legal do exercício'),box=el('div','reserve');box.append(el('div','equation','5% × '+num(item.ll)+' = '+num(r.calculated)));if(r.capital!==undefined){box.append(el('div','equation','Limite: 20% × '+num(r.capital)+' = '+num(r.limit)),el('div','equation','Disponível: '+num(r.limit)+' − '+num(r.previous)+' = '+num(r.limit-r.previous)))}if(r.note)box.append(el('small','',r.note));box.append(el('div','effective','RL efetiva = '+money(r.effective)));s.append(box);return s}
+function render(item){
+ const slide=el('section','slide');slide.setAttribute('aria-label','Questão '+item.n);slide.setAttribute('id','questao-'+item.n);
+ const p=el('article','paper'),qh=el('div','question');qh.append(el('h1','','Questão '+String(item.n).padStart(2,'0')),el('div','theme','Dividendos • FCC'));p.append(qh,el('div','bank',item.bank))
+ if(item.theory){
+   p.append(el('div','theorytitle',item.title),el('div','note','Questão teórica — não há valores para calcular.'));
+   for(const t of item.points)p.append(el('div','theorytext',t));
+   p.append(el('div','theoryanswer',item.answer));
+ }else{
+   if(item.reserve)p.append(reserveBlock(item));
+   const step=item.reserve?2:1;
+   const base=section(step+'. '+(item.givenBase?'Base fornecida no enunciado':'Base de cálculo dos dividendos'));
+   if(item.adjustments.length){base.append(mathList([{label:'Lucro líquido',value:item.ll},...item.adjustments],item.base,'Base ajustada'))}
+   else{const box=el('div','reserve');box.append(el('div','equation',(item.givenBase?'Base informada = ':'Lucro líquido = ')+money(item.base)));base.append(box)}
+   p.append(base);
+   const div=section((step+1)+'. Cálculo do dividendo');
+   div.append(result('Dividendo mínimo obrigatório • '+item.rateLabel,item.pct+'% × '+num(item.base)+' =',item.result));p.append(div);
+   if(item.extra){const x=section((step+2)+'. '+item.extra.label);x.classList.add('extra');x.append(mathList(item.extra.rows,item.extra.result,'Saldo para o adicional'),result(item.extra.label,'',item.extra.result));p.append(x)}
+   if(item.note)p.append(el('div','note','Atenção: '+item.note));
+ }
+ slide.append(p);track.append(slide);
+ const opt=el('option','', 'Questão '+String(item.n).padStart(2,'0'));opt.value=item.n-1;$('jump').append(opt);
+}
+items.forEach(render);
+let index=0, timer;const max=items.length-1,key='PM-dividendos-calculos-26-v1';try{index=Math.max(0,Math.min(max,parseInt(localStorage.getItem(key)||'0',10)||0))}catch{}
+function status(){ $('jump').value=String(index);$('count').textContent=(index+1)+' / '+items.length;$('progress').style.width=((index+1)/items.length*100)+'%';$('prev').disabled=index===0;$('next').textContent=index===max?'Reiniciar ↻':'Próxima ›';try{localStorage.setItem(key,String(index))}catch{} }
+function go(n,smooth=false){n=Math.max(0,Math.min(max,n));index=n;status();track.scrollTo({left:n*track.clientWidth,behavior:smooth?'smooth':'auto'})}
+track.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!track.clientWidth)return;index=Math.max(0,Math.min(max,Math.round(track.scrollLeft/track.clientWidth)));status()},130)},{passive:true});
+$('prev').onclick=()=>go(index-1);
+$('next').onclick=()=>go(index===max?0:index+1);
+$('jump').onchange=e=>go(Number(e.target.value));
+document.addEventListener('keydown',e=>{if(document.activeElement?.tagName==='SELECT')return;if(e.key==='ArrowRight'){e.preventDefault();go(index===max?0:index+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}});
+let width=track.clientWidth;window.addEventListener('resize',()=>{if(width!==track.clientWidth){width=track.clientWidth;go(index)}});
+requestAnimationFrame(()=>go(index));
+</script>
+</body>
+</html>
